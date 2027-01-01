@@ -97,21 +97,21 @@ export default async function google(env, known) {
   const url = new URL(PAGE);
   const rules = await fetch(url.origin + '/robots.txt');
   if (!rules.ok || !allowed(await rules.text(), url.pathname + url.search)) throw Error('rules');
-  const res = await env.BROWSER.script(script(known), { library: 'playwright', timeout: 50000, keepAlive: 10000 });
+  // The free plan gives 600 browser seconds a day. A good visit needs about 6; stopping a bad one at 20 keeps even 24 bad hours inside it.
+  const res = await env.BROWSER.script(script(known), { library: 'playwright', timeout: 20000, keepAlive: 10000 });
   const session = res.headers.get('cf-browser-session-id');
-  const out = await res.json();
-  if (session) await env.BROWSER.closeSession(session).catch(() => {});   // the free plan counts browser time
+  const out = await res.json().catch(() => ({}));
+  if (session) await env.BROWSER.closeSession(session).catch(() => {});   // after every visit, good or bad, or it stays open 10 seconds more
   if (!res.ok || !out.success) throw Error(res.status === 429 ? 'limit' : 'browser: ' + JSON.stringify(out.errors || res.status).slice(0, 200));
   if (out.result.stop) throw Error(out.result.stop);
   return read(out.result);
 }
 
 /** the reason in plain words, for the dashboard */
-export const why = e => ({
+export const why = e => e.message === 'limit' ? 'The free browser time for today is used up. It starts again at 5:30 AM.' : (({
   'rules': 'Google’s rules for programs could not be read, or they no longer allow this page.',
   'human check': 'Google asked for a human check, and the system does not answer those.',
-  'limit': 'The free browser time for today is used up. It starts again at 5:30 AM.',
   'not sorted': 'Google’s page would not show the newest reviews first.',
   'no rating': 'Google’s page looked different from usual.',
   'no reviews': 'Google’s page looked different from usual.',
-}[e.message] || 'Google’s page did not open.');
+})[e.message] || 'Google’s page did not open.') + ' The next try is within the hour.';

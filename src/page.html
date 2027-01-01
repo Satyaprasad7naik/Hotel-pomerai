@@ -4,212 +4,224 @@
 <meta charset="utf-8">
 <title>Hotel Pumerai guest reviews</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#081F2B">
+<meta name="theme-color" content="#0E5CA8">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Unbounded:wght@500&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#081F2B;--card:#0F2D3C;--line:#1E4355;--ink:#F1F7FA;--mute:#A3BBC7;--gold:#C8962A;--goldt:#F2C55C;--golddim:#7E641F;--rose:#E0457A;--roset:#FF9DBA;--rosedim:#B83C6B;--water:#7FC4EE}
+/* --u is one point of the 390-point-wide drawing, so the photo and its rings keep their places on every phone */
+:root{--ink:#0F2338;--mute:#4E6276;--go:#F2A91E;--ba:#D8352A;--line:#E1E7EE;--soft:#EEF2F6;--u:calc(min(100vw,480px)/390)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
-h1,h2,.big{font-family:Unbounded,"Hanken Grotesk",sans-serif;font-weight:500;margin:0}
-h1{font-size:clamp(26px,6.6vw,44px);line-height:1.15}
-h2{font-size:clamp(21px,5.2vw,30px);line-height:1.25}
-h3{font-size:18px;line-height:1.35;margin:0}
-p{margin:0}
-.mute{color:var(--mute)}
-.sm{font-size:14px;line-height:1.45}
-.wrap{max-width:1120px;margin:auto;padding:0 20px}
-section{padding-top:56px}
-.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start}
-.hero{position:relative}
-.hero>img{display:block;width:100%;height:clamp(230px,40vw,440px);object-fit:cover;object-position:50% 24%;border-radius:0 0 50% 50%/0 0 46px 46px}
-.seal{position:absolute;left:50%;bottom:-40px;translate:-50% 0;width:88px;height:88px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
-.seal img{width:62px;height:auto}
-.top{text-align:center;padding-top:50px;display:grid;gap:6px}
-.say{font-size:clamp(19px,4.6vw,24px);line-height:1.4;font-weight:600;text-wrap:balance;max-width:30em;margin:10px auto 0}
-.two{display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
-.nums{display:flex;justify-content:space-between;align-items:end}
-.big{font-size:40px;line-height:1.1}
-.g{color:var(--goldt)}.b{color:var(--roset)}
-#lotus{display:block;width:100%;max-width:460px;margin:0 auto;height:auto}
-.petal{cursor:pointer;animation:bloom .7s cubic-bezier(.2,.8,.2,1) backwards}
-.petal:hover,.petal.on{fill:var(--ink)}
-@keyframes bloom{from{transform:scale(0)}}
-.card{background:var(--card);border-radius:18px;padding:16px;display:grid;gap:8px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap}
-.st{letter-spacing:2px;font-size:16px;white-space:nowrap}.st i{font-style:normal;color:var(--line)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--gold);color:var(--goldt);border-radius:99px;padding:2px 10px;font-size:13px;line-height:20px}
-.chip.b{border-color:var(--rose);color:var(--roset)}.chip.n{border-color:var(--mute);color:var(--mute)}
-.seg{display:flex;gap:4px;background:var(--card);border-radius:14px;padding:4px;max-width:460px}
-.seg button{flex:1;min-height:44px;border:0;border-radius:10px;background:none;color:var(--mute);font-family:inherit;font-weight:600;font-size:15px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.place{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line);font-weight:700}
-.place:first-of-type{margin-top:0}
-details summary{list-style:none;cursor:pointer;min-height:44px}
-details summary::-webkit-details-marker{display:none}
-.topic summary,.bar{display:grid;grid-template-columns:9.6em minmax(0,1fr) 2em;gap:10px;align-items:center}
-.fill i{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--gold);transition:width .4s}
-.fill.b i{background:var(--rose)}
-.num{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
-.topic[open]>div{display:grid;gap:10px;padding:4px 0 14px}
-.topic .card{background:var(--bg)}
-.bar{grid-template-columns:3.6em minmax(0,1fr) 5em;min-height:36px}
-.do{display:grid;gap:12px}
-.btn{min-height:44px;border:0;border-radius:12px;background:var(--goldt);color:var(--bg);font-family:inherit;font-weight:700;font-size:15px;padding:0 18px;cursor:pointer;justify-self:start}
-.reply{background:var(--bg);border-radius:12px;padding:12px 14px;user-select:all}
-.more>summary{display:flex;align-items:center;font-weight:700;color:var(--water)}
-.cols{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;align-items:end;text-align:center}
-.cols i{display:block;background:var(--rose);border-radius:4px 4px 0 0}
-.pool{display:block;width:100%;height:clamp(150px,26vw,300px);object-fit:cover;object-position:50% 68%;border-radius:50% 50% 0 0/46px 46px 0 0;margin-top:64px}
-.site{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.site b:last-of-type{text-align:right}
-.note{background:var(--card);border-left:4px solid var(--rose);border-radius:12px;padding:12px 14px;max-width:36em;margin:10px auto 0;text-align:left}
-.link{min-height:44px;border:0;background:none;color:var(--water);font:inherit;font-weight:700;cursor:pointer;padding:0 10px}
-nav{position:fixed;left:50%;bottom:12px;translate:-50% 0;display:flex;background:var(--ink);border-radius:99px;padding:4px;width:min(400px,calc(100% - 24px));z-index:5}
-nav a{flex:1;min-height:44px;display:grid;place-items:center;border-radius:99px;color:var(--bg);text-decoration:none;font-weight:700;font-size:15px}
-nav a:hover{background:#D5E3EA}
-:focus-visible{outline:3px solid var(--water);outline-offset:2px}
-footer{padding:48px 0 12px;display:grid;gap:12px}
-@media(min-width:860px){.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}.do{grid-template-columns:repeat(3,minmax(0,1fr))}.seal{width:112px;height:112px;bottom:-52px}.seal img{width:80px}.top{padding-top:64px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+body{margin:0;background:#D5E0EB;color:var(--ink);font:400 16px/1.45 Onest,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+svg{display:block;flex:none}
+.mute{color:var(--mute)}.bad{color:var(--ba)}.sm{font-size:14px}
+#app{width:min(100vw,480px);min-height:100dvh;margin:auto;background:#fff;position:relative;overflow-x:clip;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+#app>div{animation:in .22s ease-out}
+@keyframes in{from{opacity:0}}
+.scene{position:relative;height:calc(586*var(--u));overflow:hidden;color:#fff;background:linear-gradient(180deg,#0E5CA8 0%,#1A70C0 22%,#2388DC 34%,#288BDE 45%)}
+.scene>img{position:absolute;left:calc(-76*var(--u));top:calc(196*var(--u));width:calc(585*var(--u));height:calc(390*var(--u))}
+.scene>i{position:absolute;left:0;right:0;top:calc(195*var(--u));height:calc(55*var(--u));background:linear-gradient(180deg,#288BDE,#288BDE00)}
+.brand{position:absolute;left:calc(24*var(--u));right:calc(24*var(--u));top:calc(20*var(--u));display:flex;align-items:center;gap:11px}
+.brand img{width:40px;height:36px;object-fit:contain}
+.brand b{display:block;white-space:nowrap;font-size:18px;line-height:22px;font-weight:600}.brand small{display:block;font-size:13px;line-height:17px;color:#E4F0FC}
+.brand time{margin-left:auto;font-size:max(13px,calc(15*var(--u)));white-space:nowrap}
+.head{position:absolute;left:calc(24*var(--u));right:calc(24*var(--u));top:calc(82*var(--u))}
+.head h1{font-size:calc(42*var(--u));line-height:calc(47*var(--u));font-weight:700;letter-spacing:calc(-1*var(--u));text-wrap:balance}
+.head p{margin-top:calc(6*var(--u));font-size:calc(20*var(--u));line-height:calc(27*var(--u));font-weight:500}
+.spot{position:absolute;width:calc(108*var(--u));display:flex;flex-direction:column;align-items:center;gap:calc(4*var(--u));translate:-50% calc(-30*var(--u));color:var(--ink)}
+.spot span{background:#fff;border-radius:9px;padding:4px 9px;font-size:max(12.5px,calc(14*var(--u)));line-height:18px;font-weight:600;white-space:nowrap}
+.spot.none{height:44px;justify-content:center;translate:-50% -22px}.spot.none span{font-weight:500;opacity:.92}
+.spot .ring{width:calc(56*var(--u));height:calc(56*var(--u));background:#fff;border-radius:50%;padding:calc(3*var(--u));box-shadow:0 2px 10px #0F23384D;animation:pop .3s cubic-bezier(.2,.9,.3,1) backwards}
+@keyframes pop{from{scale:.7;opacity:0}}
+.spot:active .ring{scale:.94}
+.ring{position:relative;display:block;font-weight:700}
+.ring svg{width:100%;height:100%}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(22*var(--u));font-weight:inherit}
+.sheet{position:relative;background:#fff;border-radius:24px 24px 0 0;margin-top:calc(-12*var(--u));padding:20px calc(24*var(--u)) 24px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+h2{font-size:18px;line-height:24px;font-weight:700}
+.strip{display:flex;justify-content:space-between;margin:0 -5px}
+.strip button{display:grid;justify-items:center;gap:5px;font-size:max(12px,calc(13*var(--u)));line-height:16px;min-height:66px;align-content:start}
+.strip .ring{width:calc(46*var(--u));height:calc(46*var(--u))}
+.strip .ring b{inset:15%;border-radius:50%;font-size:calc(16*var(--u));font-weight:600}
+.months .ring{width:calc(36*var(--u));height:calc(36*var(--u))}.months .ring b{inset:14%;font-size:calc(14*var(--u))}
+.strip [aria-pressed=true]{font-weight:700}.strip [aria-pressed=true] .ring b{background:var(--ink);color:#fff}
+.strip [aria-pressed=false]{color:var(--mute)}.strip [aria-pressed=false] b{color:var(--ink)}
+.list{display:grid}
+article{border-top:1px solid var(--line);padding:15px 0 16px;display:grid;gap:8px}
+article .row{align-items:center}
+article .t{font-size:18px;line-height:26px;font-weight:500;overflow-wrap:anywhere}
+article .t.only{font-size:16px;line-height:23px;font-weight:400;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;line-height:20px;color:var(--mute)}
+.tags span{display:flex;align-items:center;gap:6px}.tags i{width:8px;height:8px;border-radius:50%;background:var(--go)}.tags i.b{background:var(--ba)}
+.go{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:56px;padding:8px 0;border-top:1px solid var(--line)}
+.go:not(:has(.ring)){grid-template-columns:minmax(0,1fr) auto}
+.go .ring{width:44px;height:44px}.go .ring b{font-size:15px;font-weight:600}
+.go strong{display:block;font-weight:600;font-size:17px}
+.list>.go:last-child{border-bottom:1px solid var(--line)}
+.photo{position:relative;height:calc(252*var(--u));overflow:hidden;background:#2388DC}
+.photo img{position:absolute;max-width:none}
+.back{position:absolute;z-index:1;left:calc(20*var(--u));top:20px;width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.photo~.sheet{margin-top:calc(-20*var(--u));padding-top:22px}
+.plain{padding:84px calc(24*var(--u)) 24px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.back.soft{background:var(--soft)}
+.title{font-size:34px;line-height:40px;font-weight:700;letter-spacing:-.7px}
+.share{display:flex;gap:3px;height:12px}.share i{border-radius:6px;background:var(--go);min-width:12px}.share i.b{background:var(--ba)}
+.seg{display:flex;background:var(--soft);border-radius:14px;padding:4px}
+.seg button{flex:1;min-height:46px;border-radius:11px;font-weight:500}.seg :disabled{color:var(--mute);cursor:default}
+.seg [aria-pressed=true]{background:#fff;font-weight:700}.seg [aria-pressed=true].b{color:var(--ba)}
+.bar{display:grid;grid-template-columns:3.6em minmax(0,1fr) 2.8em;gap:10px;align-items:center;font-size:15px;line-height:26px}
+.bar span:last-child{text-align:right;font-weight:600}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--go)}.bar i.b{background:var(--ba)}
+.note{background:#FDEDEB;border-radius:14px;padding:12px 14px;font-size:15px}
+.box{background:var(--soft);border-radius:18px;padding:16px;display:grid;gap:12px}
+.reply{background:#fff;border-radius:12px;padding:12px 14px;user-select:all}
+.btn{min-height:48px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;padding:0 20px;justify-self:start}
+summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:8px;height:8px;border:solid;border-width:0 2px 2px 0;rotate:45deg;margin:-4px 4px 0 auto}[open]>summary::after{rotate:225deg;margin-top:4px}
+.site{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:2px}
+.acts form{border-top:1px solid var(--line)}.acts form:last-child{border-bottom:1px solid var(--line)}
+.acts button{min-height:52px;width:100%;text-align:left;font-weight:600}
+.text{display:grid;gap:10px;margin-top:10px}
+.tabs{position:fixed;z-index:5;bottom:0;left:50%;translate:-50% 0;width:min(100vw,480px);background:#fff;border-top:1px solid var(--line);padding:0 20px env(safe-area-inset-bottom);display:flex}
+.tabs a{flex:1;height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:13px;line-height:16px;font-weight:500;color:var(--mute)}
+.tabs [aria-current]{color:var(--ink);font-weight:700}.tabs [aria-current] svg{stroke-width:2.1}
+:focus-visible{outline:3px solid #2388DC;outline-offset:2px;border-radius:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
-<header class="hero" id="today">
-<img src="front.jpg" alt="Hotel Pumerai seen from the NH-66 highway" width="1024" height="682">
-<div class="seal"><img src="lotus.png" alt="Hotel Pumerai lotus logo" width="342" height="310"></div>
-</header>
-<div class="wrap">
-<div class="top"><h1>Hotel Pumerai</h1><p class="mute" id="checked"></p><div id="problem"></div><p class="say" id="say"></p></div>
-
-<section class="two" style="padding-top:32px">
-<div class="stack">
-<div class="nums"><p><span class="big g" id="ng"></span><br>good</p><p class="mute sm" style="text-align:center">Last 7 days.<br>One petal is one review.</p><p style="text-align:right"><span class="big b" id="nb"></span><br>bad</p></div>
-<svg id="lotus" viewBox="-175 -142 350 256" role="img"></svg>
-<p class="mute sm" style="text-align:center">Gold stands above the water, and red hangs below it. The brightest petals came today. Tap a petal to read it.</p>
-<div id="pick" aria-live="polite"></div>
-</div>
-<div class="stack">
-<h2 id="goodh"></h2><div class="stack" id="good"></div>
-<h2 id="badh" style="margin-top:16px"></h2><div class="stack" id="bad"></div>
-</div>
-</section>
-
-<section id="topics">
-<div class="stack">
-<h2>What guests talk about</h2>
-<div class="seg" role="group" aria-label="Choose the time"><button type="button" data-p="today" id="p1">Today</button><button type="button" data-p="week" id="p2">7 days</button><button type="button" data-p="all" id="p3">All read</button></div>
-<p class="mute" id="cover"></p>
-</div>
-<div class="two" style="margin-top:20px"><div class="card" id="tbad"></div><div class="card" id="tgood"></div></div>
-</section>
-
-<section id="next">
-<h2 style="margin-bottom:16px">Do next</h2>
-<div class="do" id="todo"></div>
-</section>
-</div>
-
-<img class="pool" src="pool.jpg" alt="The swimming pool at Hotel Pumerai" width="1024" height="682">
-<div class="wrap">
-<section id="past" style="padding-top:28px">
-<h2>Past reviews</h2>
-<p class="mute" id="pastline" style="margin:8px 0 20px"></p>
-<div class="two">
-<div class="stack"><div id="stars"></div><p class="sm mute" id="change"></p></div>
-<div class="stack"><h3>When the low ratings came</h3><div class="cols" id="cols"></div><p class="sm mute"><span id="lows"></span> with 1 to 3 stars on Google. Google rounds older dates, so the months are about right. It does not show if their share is rising.</p></div>
-</div>
-</section>
-<section id="sites"><h2>Every site together</h2><p class="mute sm" style="margin-top:8px">Only sites marked “every hour” are up to date. The others show the day they were last read.</p><div class="two" style="gap:0 48px;margin-top:8px" id="sitelist"></div></section>
-<footer>
-<details class="more"><summary>How this was counted</summary><div class="stack sm mute" id="how"></div></details>
-<div class="row" style="justify-content:center"><form method="post" action="/check"><button class="link">Check Google now</button></form><form method="post" action="/test" id="test" hidden><button class="link">Send a test message</button></form><form action="/password"><button class="link">Change password</button></form><form method="post" action="/logout"><button class="link">Sign out</button></form></div>
-<p class="mute" style="text-align:center">Built by AirDesk</p>
-</footer>
-</div>
-<nav aria-label="Sections"><a href="#today">Today</a><a href="#topics">Topics</a><a href="#next">Do next</a><a href="#past">Past</a></nav>
-
+<main id="app"></main>
 <script type="application/json" id="data">/*DATA*/</script>
 <script nonce="NONCE">
 {
-const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i);
+const D=JSON.parse(document.getElementById('data').textContent),app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const R=D.reviews,G=R.filter(r=>r.site==='Google'),good=r=>r.s>=4,low=G.filter(r=>!good(r));
-const T={staff:'Staff and service',clean:'Cleaning and washrooms',pool:'Swimming pool',ambience:'Look and feel',price:'Price',desk:'Booking and front desk',parking:'Parking and EV charging',drivers:'Drivers’ room, lost items',wifi:'Wi-Fi',space:'Open space',rooms:'Rooms',location:'Road and location',food:'Food and taste',wait:'Long waiting',breakfast:'Breakfast'};
-const P=[['The hotel',['staff','clean','price','pool','drivers','parking','ambience','desk','wifi','space']],['The bedroom',['rooms']],['NH-66 road',['location']],['The restaurants',['food','wait','breakfast']]];
-const day=(d,o)=>new Date(d+'T12:00:00Z').toLocaleDateString('en-IN',{timeZone:'UTC',...o});
+const R=D.reviews,good=r=>r.s>=4,happy=l=>l.filter(good).length,low=R.filter(r=>r.site==='Google'&&!good(r));
+const T={staff:'Staff',clean:'Cleaning',pool:'Pool',ambience:'Look and feel',price:'Price',desk:'Front desk',parking:'Parking',drivers:'Drivers’ room, lost items',wifi:'Wi-Fi',space:'Open space',rooms:'Rooms',location:'Road and location',food:'Food',wait:'Long waiting',breakfast:'Breakfast'};
+// each part of the hotel: its topics, and its place on front.jpg when that is drawn 600 wide and 400 high
+const P=[{id:'rooms',name:'Rooms',ks:['rooms'],x:262,y:112},{id:'staff',name:'Staff',ks:['staff'],x:262,y:250},{id:'restaurants',name:'Restaurants',ks:['food','wait','breakfast'],x:421,y:240,at:[520,262]},{id:'parking',name:'Parking',ks:['parking','drivers'],x:196,y:334},{id:'nh-66',name:'NH-66',ks:['location'],x:345,y:331},{id:'pool',name:'Pool',ks:['pool'],x:126,y:236},
+{id:'cleaning',name:'Cleaning',ks:['clean']},{id:'front-desk',name:'Front desk',ks:['desk']},{id:'price',name:'Price',ks:['price']},{id:'look',name:'Look and feel',ks:['ambience','space']},{id:'wifi',name:'Wi-Fi',ks:['wifi']}];
+const about=(p,r,f)=>r[f].some(k=>p.ks.includes(k));
+// one guest counts once in each part: a complaint about it counts before a kind word
+const said=(p,l)=>({g:l.filter(r=>about(p,r,'g')&&!about(p,r,'b')),b:l.filter(r=>about(p,r,'b'))});
+
+const day=(d,o)=>new Date(d+'T12:00:00Z').toLocaleDateString('en-IN',{timeZone:'UTC',...o}),dm=d=>day(d,{day:'numeric',month:'long'});
 const back=n=>new Date(Date.parse(D.day+'T12:00:00Z')-n*864e5).toISOString().slice(0,10);
 const clock=ms=>new Date(ms).toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'}).toUpperCase();
 const live=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'})===D.day;
-const dm=d=>day(d,{day:'numeric',month:'long'}),todayWord=live?'today':'on '+dm(D.day);
-const mon=(d,f='long')=>day(d.slice(0,7)+'-15',{month:f,...(f==='long'?{year:'numeric'}:{})});
-const when=r=>!r.d?'About '+mon(r.a):live&&r.d===D.day?'Today':live&&r.d===back(1)?'Yesterday':dm(r.d);
+const mon=(m,f='long')=>day(m.slice(0,7)+'-15',{month:f});
+const when=r=>!r.d?`About ${mon(r.a)} ${r.a.slice(0,4)}`:live&&r.d===D.day?'Today':live&&r.d===back(1)?'Yesterday':dm(r.d);
 const pl=(n,a,b)=>n+' '+(n===1?a:b||a+'s');
-const sets={today:R.filter(r=>r.d===D.day),week:R.filter(r=>r.d&&r.d>=back(6)),all:R};
 
-const stars=r=>r.o?`<b class="${good(r)?'g':'b'}">${r.o} out of 10</b>`:`<span class="st ${good(r)?'g':'b'}" role="img" aria-label="${r.s} out of 5 stars">${'★'.repeat(r.s)}<i>${'★'.repeat(5-r.s)}</i></span>`;
-const review=r=>`<div class="card"><div class="row">${stars(r)}<span class="sm mute">${esc(when(r))}, ${esc(r.site)}</span></div><p>${esc(r.t)}</p><div class="chips">${r.g.map(k=>`<span class="chip">${T[k]}</span>`).join('')}${r.b.map(k=>`<span class="chip b">${T[k]}</span>`).join('')}${r.slip?'<span class="chip n">May be a wrong star</span>':''}${r.r===false?'<span class="chip n">No reply yet</span>':''}</div></div>`;
+const ICON={today:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/>',places:'<path d="M4.5 21V6.2L14 3v18M14 9.5l5.5 1.8V21M2.8 21h18.4M8 8.8h2.2M8 12.6h2.2M8 16.4h2.2"/>',past:'<path d="M3.6 12a8.4 8.4 0 1 0 2.6-6.1L3.6 8.2M3.6 3.8v4.4H8M12 7.6V12l3.2 2"/>',back:'<path d="M14.5 5.5L8 12l6.5 6.5"/>',next:'<path d="M9.5 5.5L16 12l-6.5 6.5"/>',ok:'<path d="M5 12.5l4.6 4.6L19 7.5"/>'};
+const icon=(k,s=24,w=1.7)=>`<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
+const stars=r=>r.o?`<b class="${good(r)?'':'bad'}">${r.o} out of 10</b>`:`<svg role="img" aria-label="${r.s} of 5 stars" width="98" height="16" viewBox="0 0 110 18">${[0,1,2,3,4].map(i=>`<path transform="translate(${i*22} 0) scale(.9)" d="M10 .8l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L10 15.3l-5.7 3.1 1.2-6.4L.8 7.5l6.4-.8z" fill="var(--${i>=r.s?'line':good(r)?'go':'ba'})"/>`).join('')}</svg>`;
 
-// today
-const t=sets.today,tg=t.filter(good),tb=t.filter(r=>!good(r)),last=low.find(r=>r.d&&r.d<D.day),W=sets.week,wg=W.filter(good),wb=W.filter(r=>!good(r));
-$('checked').textContent=`${day(D.day,{weekday:'long',day:'numeric',month:'long'})}. Google last read at ${clock(D.checked)}.`+(live?'':' Newer reviews are not here yet.');
-if(D.problem)$('problem').innerHTML=`<p class="note sm"><b>The last check, at ${clock(D.tried)}, did not work.</b> ${esc(D.problem)}${R.length?' Everything below is from the last good check.':''} The next try is within the hour.</p>`;
-else if(!R.length)$('problem').innerHTML='<p class="note sm"><b>The system is new and has not read the reviews yet.</b> Press “Check Google now” at the bottom, or wait for the next hour.</p>';
-if(!R.length)document.querySelectorAll('section,nav,#say,#checked').forEach(x=>x.style.display='none');
-$('test').hidden=!D.messages;
-$('say').textContent=!t.length?`No new review ${todayWord}.`:`${pl(t.length,'new review')} ${todayWord}, ${!tb.length?(t.length===1?'and it is good':t.length===2?'both good':'all good'):`${tg.length} good and ${tb.length} bad`}.`+(last&&last.r===false?` The ${last.s}‑star rating from ${live&&last.d===back(1)?'yesterday':dm(last.d)} still has no reply.`:'');
-$('goodh').textContent=live?'Good today':'Good on '+dm(D.day);$('badh').textContent=live?'Bad today':'Bad on '+dm(D.day);
-$('good').innerHTML=tg.map(review).join('')||'<p class="mute">None yet.</p>';
-$('bad').innerHTML=tb.map(review).join('')||`<p>None.${last?' This is the last one that came.':''}</p>${last?review(last):''}`;
-$('ng').textContent=wg.length;$('nb').textContent=wb.length;
+/** A ring: one piece for each guest, yellow for happy and red for not. With many guests it is two pieces, by share. */
+function ring(g,b,inner,size=50,w=5){
+const r=(size-w)/2,N=g+b,px=57.3/r,gap=w*px+5,one=360/N;
+const arc=(from,to,c,cap='')=>`<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--${c})" stroke-width="${w}" pathLength="360" ${to-from<360?`stroke-dasharray="${to-from} 360" transform="rotate(${from-90} ${size/2} ${size/2})"`:''}${cap}/>`;
+let s=arc(0,360,'line');
+if(N&&(!g||!b)&&(N===1||gap>one*.6))s=arc(0,360,g?'go':'ba');
+else if(N&&gap>one*.6){const gp=w*px+4,a=Math.min(352-gp,Math.max(gp+4,360*b/N));s=arc(gp/2,a-gp/2,'ba')+arc(a+gp/2,360-gp/2,'go')}
+else if(N)s=Array.from({length:N},(_,i)=>arc(i*one+gap/2,(i+1)*one-gap/2,i<g?'go':'ba',' stroke-linecap="round"')).join('');
+return `<span class="ring"><svg aria-hidden="true" viewBox="0 0 ${size} ${size}">${s}</svg><b>${inner}</b></span>`;
+}
+const words=(g,b)=>`${g} happy, ${pl(b,'complaint')}`;
+const review=r=>{const only=/^Stars only/.test(r.t),tags=[...r.g.filter(k=>!r.b.includes(k)).map(k=>`<span><i></i>${T[k]}</span>`),...r.b.map(k=>`<span><i class="b"></i>${T[k]}</span>`)],state=[r.r?`<span>${icon('ok',16,2)}The hotel replied</span>`:!good(r)&&r.r===false?'<span class="bad">No reply yet</span>':'',r.slip?'<span>May be a wrong star</span>':''];
+return `<article><div class="row">${stars(r)}<span class="sm mute">${esc(when(r))}${r.site==='Google'?'':', '+esc(r.site)}</span></div><p class="t${only?' only':''}">${only?esc(r.t):`“${esc(r.t)}”`}</p>${[tags,state].map(x=>x.join('')).filter(Boolean).map(x=>`<div class="tags">${x}</div>`).join('')}</article>`};
+const list=(l,none='')=>`<div class="list">${l.slice(0,40).map(review).join('')||none}</div>${l.length>40?`<p class="sm mute">The 40 newest of ${l.length} are shown.</p>`:''}`;
+const go=(href,title,sub,before='')=>`<a class="go" href="${href}">${before}<span><strong>${title}</strong><span class="sm mute">${sub}</span></span>${icon('next',20)}</a>`;
 
-// lotus: one petal is one review, newest in the front ring
-const put=(list,mid,spread,len,w,cls)=>list.map((r,i)=>{const a=mid+(list.length<2?0:(i/(list.length-1)-.5)*2*spread),now=r.d===D.day;
-return `<g transform="rotate(${a.toFixed(1)})"><path class="petal" data-i="${R.indexOf(r)}" style="animation-delay:${i*35}ms" d="M0 0C${-w} ${-len*.34} ${-w*.72} ${-len*.72} 0 ${-len}C${w*.72} ${-len*.72} ${w} ${-len*.34} 0 0Z" fill="var(--${cls==='g'?(now?'goldt':'golddim'):(now?'roset':'rosedim')})" stroke="var(--bg)" stroke-width="2"/></g>`}).join('');
-const mix=l=>{const o=[];l.forEach((r,i)=>i%2?o.push(r):o.unshift(r));return o}; // newest in the middle
-const n=wg.length,a=n<9?n:Math.ceil(n*.26),b=n<9?0:Math.ceil((n-a)*.45);
-$('lotus').innerHTML=put(mix(wg.slice(a+b)),0,82,136,19,'g')+put(mix(wg.slice(a,a+b)),0,72,110,20,'g')+put(mix(wg.slice(0,a)),0,56,n<9?126:84,20,'g')+put(mix(wb),180,Math.min(66,wb.length*14),104,21,'b')+'<path d="M-175 0H175" stroke="var(--water)" stroke-width="2"/>';
-$('lotus').setAttribute('aria-label',`${wg.length} good reviews above the water and ${wb.length} bad reviews below it, from the last 7 days.`);
-$('lotus').onclick=e=>{const p=e.target.closest('.petal');if(!p)return;document.querySelectorAll('.petal.on').forEach(x=>x.classList.remove('on'));p.classList.add('on');$('pick').innerHTML=review(R[p.dataset.i])};
+/** The photo with a ring on each part that these reviews speak of. */
+const scene=(h1,sub,date,l,onlyBad)=>`<div class="scene"><img src="front.jpg" alt="The front of Hotel Pumerai" width="1024" height="682"><i></i>
+<div class="brand"><img src="lotus.png" alt="" width="342" height="310"><div><b>Hotel Pumerai</b><small>Done by AirDesk</small></div><time>${date}</time></div>
+<div class="head"><h1>${h1}</h1><p>${sub}</p></div>
+${P.filter(p=>p.x).map((p,i)=>{const x=said(p,l),g=onlyBad?0:x.g.length,b=x.b.length,n=g+b;return [n,`<a class="spot${n?'':' none'}" href="#${p.id}" aria-label="${p.name}: ${n?words(g,b):'nobody wrote about it'}" style="left:calc(${(p.x*.975-76).toFixed(1)}*var(--u));top:calc(${(p.y*.975+196).toFixed(1)}*var(--u))">${n?ring(g,b,n).replace('"ring"',`"ring" style="animation-delay:${i*35}ms"`):''}<span>${p.name}</span></a>`]}).sort((a,b)=>!!a[0]-!!b[0]).map(x=>x[1]).join('')}</div>`;
+const problem=()=>D.problem?`<p class="note"><b>The last check, at ${clock(D.tried)}, did not work.</b> ${esc(D.problem)} Everything here is from the last good check.</p>`:'';
+const more=()=>go('#more','More','Every site, how this is counted, and settings');
+const bias=()=>D.byHand?'<p class="sm mute">All low ratings on Google up to 1 January 2027 are here, but only some of the good ones, so the red side looks bigger than it really is.</p>':'';
+const toBack=soft=>`<a class="back${soft}" href="#${last}" aria-label="Back">${icon('back',24,2.2)}</a>`;
+const SAY=['Thank you for your rating. We are sorry that your visit was not what you expected. Please tell us what went wrong, so that we can put it right. Team Hotel Pumerai','Thank you for your kind words. We noticed that the rating shows few stars. If that was a slip, you can open your review and change the stars. We hope to see you again. Team Hotel Pumerai'];
 
-// topics
-const count=(l,k,f)=>l.filter(r=>r[f].includes(k));
-const panel=(l,f,max)=>`<h3 class="${f}">${f==='b'?'Bad':'Good'}, by topic</h3>`+P.map(([name,ks])=>{const rows=ks.map(k=>[k,count(l,k,f)]).filter(([k,x])=>x.length||k==='location').sort((x,y)=>y[1].length-x[1].length),all=l.filter(r=>r[f].some(k=>ks.includes(k))).length;
-return rows.length?`<div><p class="place"><span>${name}</span><span class="sm mute">${all?pl(all,'review'):'none'}</span></p>${rows.map(([k,x])=>x.length?`<details class="topic"><summary><span>${T[k]}</span><span class="fill ${f}"><i style="width:${x.length/max*100}%"></i></span><span class="num ${f}">${x.length}</span></summary><div>${x.slice(0,20).map(review).join('')}${x.length>20?`<p class="sm mute">The 20 newest of ${x.length} are shown.</p>`:''}</div></details>${k==='location'&&f==='b'&&x.every(r=>/^Stars only/.test(r.t))?'<p class="sm mute">Low marks only. No guest wrote a complaint about the road.</p>':''}`:`<p class="sm mute" style="padding:8px 0">${f==='b'?'No complaint about the road or the location.':'Nobody wrote about it.'}</p>`).join('')}</div>`:''}).join('');
-const words={today:()=>`From ${pl(sets.today.length,'review')} ${todayWord}. Tap a topic to read the reviews behind it.`,week:()=>`From ${W.length} reviews in the last 7 days. Tap a topic to read the reviews behind it.`,all:()=>!D.byHand?`From ${R.length} reviews. Older ones on Google are not counted here.`:`From ${R.length} reviews. All ${low.length} low ratings on Google up to 1 January 2027 are in, but only some of the good ones from that time, so the bad side looks bigger here than it really is.`};
-const show=p=>{const l=sets[p],max=Math.max(1,...Object.keys(T).flatMap(k=>[count(l,k,'g').length,count(l,k,'b').length]));
-document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.p===p));
-$('p1').textContent=live?'Today':day(D.day,{day:'numeric',month:'short'});$('cover').textContent=words[p]();$('tbad').innerHTML=panel(l,'b',max);$('tgood').innerHTML=panel(l,'g',max)};
-document.querySelectorAll('.seg button').forEach(x=>x.onclick=()=>show(x.dataset.p));show('week');
+const nr=low.filter(r=>!r.r&&!r.slip),slip=low.filter(r=>r.slip);
+const ms=Array.from({length:9},(_,i)=>{const [y,m]=D.day.split('-');return new Date(Date.UTC(y,m-9+i,15)).toISOString().slice(0,7)}),inMonth=m=>low.filter(r=>(r.d||r.a).startsWith(m)),most=Math.max(1,...ms.map(m=>inMonth(m).length));
+let theDay=D.day,theMonth=[...ms].reverse().find(m=>inMonth(m).length===most)||ms[8],side='b',last='today';
 
-// do next
-const nr=low.filter(r=>!r.r&&!r.slip),slip=G.filter(r=>r.slip);
-const say=['Thank you for your rating. We are sorry that your visit was not what you expected. Please tell us what went wrong, so that we can put it right. Team Hotel Pumerai','Thank you for your kind words. We noticed that the rating shows 1 star. If that was a slip, you can open your review and change the stars. We hope to see you again. Team Hotel Pumerai'];
-const short=t=>t.length>150?t.slice(0,147).replace(/\s\S*$/,'')+'…':t;
-const lately=R.filter(r=>(r.d||r.a)>=back(60)),fix=Object.keys(T).map(k=>[k,count(lately,k,'b').sort((x,y)=>/^Stars only/.test(x.t)-/^Stars only/.test(y.t))]).filter(x=>x[1].length).sort((x,y)=>y[1].length-x[1].length).slice(0,3);
-const reply=i=>`<p class="reply" id="r${i}">${esc(say[i])}</p><button type="button" class="btn" data-c="${i}">Copy this reply</button>`;
-const list=l=>`<details class="more"><summary>Show ${pl(l.length,'review')}</summary><div class="stack">${l.map(r=>review(r).replace('class="card"','class="card" style="background:var(--bg)"')).join('')}</div></details>`;
-$('todo').innerHTML=`<div class="card" style="align-content:start"><h3>${pl(nr.length,'low rating')} without a reply</h3><p class="mute">The hotel has answered ${low.filter(r=>r.r).length} of its ${low.length} low ratings. ${nr.every(r=>/^Stars only/.test(r.t))?'These have no words, so one polite reply fits.':'This reply fits those without words. For the others, say something about what the guest wrote.'}</p>${reply(0)}${list(nr)}</div>
-<div class="card" style="align-content:start"><h3>${pl(slip.length,'rating')} may be a wrong star</h3><p class="mute">They gave 1 star, but their words or marks are happy. Ask them kindly to look again. ${(n=>n?n+(n>1?' of them have':' of them has')+' no reply yet.':'The hotel has answered all of them.')(slip.filter(r=>!r.r).length)}</p>${reply(1)}${list(slip)}</div>
-<div class="card" style="align-content:start"><h3>Fix these first</h3>${fix.length?fix.map(([k,l])=>`<p><b>${T[k]}:</b> ${pl(l.length,'guest')} complained in the last 60 days. The newest wrote: “${esc(short(l[0].t))}”</p>`).join(''):'<p class="mute">No complaint in the last 60 days.</p>'}</div>`;
-document.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{const el=$('r'+x.dataset.c),sel=()=>{getSelection().selectAllChildren(el);x.textContent='Selected, now copy it'};try{navigator.clipboard.writeText(say[x.dataset.c]).then(()=>{x.textContent='Copied'},sel)}catch{sel()}});
+const view={
+today(){
+const l=R.filter(r=>r.d===theDay),n=l.length,g=happy(l),b=n-g,i=[0,1,2,3,4,5,6].find(i=>back(i)===theDay),w=live&&i<2?[' today',' yesterday'][i]:'',week=R.filter(r=>r.d&&r.d>=back(6));
+const h1=!n?(w?'Quiet'+w:'A quiet day'):!b?'All good'+w:`${b} not happy${w}`;
+const sub=!n?(live&&!i?'No new review so far.':'Nobody wrote on this day.'):!b?(n===1?'1 guest wrote and is happy.':`${n} guests wrote. ${n===2?'Both':'All'} are happy.`):`${pl(n,'guest')} wrote. ${g?`${g} ${g===1?'is':'are'} happy.`:n===1?'':'None is happy.'}`;
+return scene(h1,sub,dm(theDay),l)+`<div class="sheet">${problem()}
+<div class="row"><h2>Last 7 days</h2><span class="mute"><b style="color:var(--ink)">${happy(week)}</b> happy, <b class="bad">${week.length-happy(week)}</b> not</span></div>
+<div class="strip">${[0,1,2,3,4,5,6].map(i=>{const d=back(i),x=R.filter(r=>r.d===d),g=happy(x);return `<button type="button" data-day="${d}" aria-pressed="${d===theDay}" aria-label="${dm(d)}: ${g} happy, ${x.length-g} not happy">${ring(g,x.length-g,Number(d.slice(8)),46,4)}${live&&!i?'Today':day(d,{weekday:'short'})}</button>`}).join('')}</div>
+${list(l)}
+<div class="list">${nr.length?go('#replies',`${pl(nr.length,'low rating')} without a reply`,'With a ready reply to copy'):''}${more()}</div>
+<p class="sm mute">Google last read ${live?'today':'on '+dm(D.day)} at ${clock(D.checked)}.${live?'':' Newer reviews are not here yet.'}</p></div>`},
 
-// past
-const g=D.google,H=D.history,o=H.filter(h=>h.day<=back(7)).pop()||H[0];
-$('pastline').textContent=`Google shows ${g.rating} out of 5 from ${g.count} reviews. ${g.pct[0]+g.pct[1]}% of them gave 4 or 5 stars.`;
-$('stars').innerHTML=g.pct.map((v,i)=>`<div class="bar"><span>${5-i} star</span><span class="fill ${i<2?'':'b'}"><i style="width:${Math.max(1,v/Math.max(...g.pct)*100)}%"></i></span><span class="num">${v}%</span></div>`).join('');
-$('change').textContent=o.day<D.day?`On ${dm(o.day)} Google showed ${o.rating} from ${o.count} reviews.`:'';
-const ms=Array.from({length:9},(_,i)=>{const [y,m]=D.day.split('-');return new Date(Date.UTC(y,m-9+i,15)).toISOString().slice(0,7)}),cols=ms.map(m=>low.filter(r=>(r.d||r.a).startsWith(m)).length),cm=Math.max(1,...cols);
-$('lows').textContent=D.byHand?'All the ratings':'The ratings read so far';
-$('cols').innerHTML=cols.map((v,i)=>`<div><b>${v}</b><i style="height:${Math.round(v/cm*110)}px"></i><span class="sm mute">${mon(ms[i],'short')}</span></div>`).join('');
-$('sitelist').innerHTML=[{name:'Google',rating:g.rating,max:5,count:g.count,on:true},...D.sites].map(x=>`<div class="site"><b>${esc(x.name)}</b><b>${x.rating?`${x.rating} <span class="mute" style="font-weight:400">out of ${x.max}</span>`:'<span class="mute">Not read</span>'}</b><span class="sm mute">${x.on?'Read every hour':(x.read?`Read by hand on ${dm(x.read)}. `:'')+'Switched off. '+esc(x.why)+' To switch it on: '+esc(x.needs)}</span><span class="sm mute" style="text-align:right">${x.count?pl(x.count,'review'):''}</span></div>`).join('');
-const by=s=>R.filter(r=>r.site===s).length;
-$('how').innerHTML=[!D.byHand?`${R.length} reviews are here, all from Google. The system started with the newest ones there and adds each new one by itself.`:`${R.length} reviews are here: ${by('Google')} from Google, ${by('Booking.com')} from Booking.com and ${by('ixigo')} from ixigo. The first ${D.byHand} were read by hand on 1 January 2027, and their words are shortened. After that day, the system reads Google by itself and shows the guests’ own words.`,'Good means 4 or 5 stars, or 8 and more out of 10. Bad means 1 to 3 stars. This part is always exact.','A program finds the topics by the words that guests use. It gets about 9 of 10 right, so a review can sometimes stand under the wrong topic.','When a guest left only stars, their own marks for rooms, service and location decide the topic: 4 and 5 are good, 1 and 2 are bad.','Guests’ names are left out. Google gives older reviews only a rounded date.',...(D.missed?[`${pl(D.missed,'newer Google review')} could not be read.`]:[])].map(x=>`<p>${x}</p>`).join('');
+places(){
+const lately=R.filter(r=>(r.d||r.a)>=back(60)),rows=P.map(p=>{const {g,b}=said(p,R);return {p,g:g.length,b:b.length,now:said(p,lately).b.length}}).filter(x=>x.g+x.b).sort((a,b)=>b.now-a.now||b.b-a.b);
+return scene('Tap the hotel','See what guests say about it.',dm(D.day),R)+`<div class="sheet"><div><h2>Look here first</h2><p class="sm mute">Most complaints in the last 60 days come first.</p></div>
+<div class="list">${rows.map(({p,g,b,now})=>go('#'+p.id,p.name,`${words(g,b)}${now?`. <span class="bad">${now} in 60 days</span>`:''}`,ring(g,b,g+b,44,4))).join('')}</div>${bias()}</div>`},
+
+past(){
+const l=inMonth(theMonth),c=l.length,g=D.google,o=D.history.filter(h=>h.day<=back(7)).pop()||D.history[0],name=mon(theMonth);
+return scene(c&&c===most?`A hard ${name}`:!c&&D.byHand?`A clean ${name}`:name,`${c?pl(c,'low rating'):'No low rating'} ${D.byHand?'on Google':'read on Google'}.`,mon(theMonth,'short')+' '+theMonth.slice(0,4),l,true)+`<div class="sheet">${problem()}
+<div class="row"><h2>Low ratings by month</h2><span class="sm mute">${mon(ms[0],'short')} to ${mon(ms[8],'short')}</span></div>
+<div class="strip months">${ms.map(m=>{const c=inMonth(m).length;return `<button type="button" data-month="${m}" aria-pressed="${m===theMonth}" aria-label="${mon(m)}: ${pl(c,'low rating')}"><span class="ring"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="none" stroke="var(--line)" stroke-width="4"/>${c?`<circle cx="18" cy="18" r="16" fill="none" stroke="var(--ba)" stroke-width="4" pathLength="360" stroke-dasharray="${360*c/most} 360" transform="rotate(-90 18 18)"/>`:''}</svg><b>${c}</b></span>${mon(m,'short').slice(0,3)}</button>`}).join('')}</div>
+<div><div class="row" style="border-top:1px solid var(--line);padding:12px 0"><span>Google ${live?'today':'on '+dm(D.day)}, ${g.count} guests</span><b style="font-size:20px">${g.rating}</b></div>
+${(g.pct||[]).map((v,i)=>`<div class="bar"><span>${5-i} star</span><span><i class="${i<2?'':'b'}" style="width:${Math.max(1.5,v/Math.max(...g.pct)*100)}%"></i></span><span>${v}%</span></div>`).join('')}
+${o&&o.day<D.day?`<p class="sm mute" style="margin-top:8px">On ${dm(o.day)} it was ${o.rating} from ${o.count} guests.</p>`:''}</div>
+<div><h2>Low ratings in ${name}</h2><p class="sm mute" style="margin-bottom:12px">Ratings with 1 to 3 stars. Google rounds older dates, so the month is about right.</p>${list(l,'<p class="mute">None.</p>')}</div>
+<div class="list">${more()}</div></div>`},
+
+replies(){
+return toBack(' soft')+`<div class="plain"><div><h1 class="title">Replies to write</h1><p class="mute" style="margin-top:4px">The hotel has answered ${low.filter(r=>r.r).length} of its ${low.length} low ratings on Google.</p></div>
+${[[nr,nr.length,'low rating',' without a reply',nr.every(r=>/^Stars only/.test(r.t))?'These have no words, so one polite reply fits all.':'This reply fits those without words. For the others, say something about what the guest wrote.'],[slip.filter(r=>!r.r),slip.length,'rating',' may be a wrong star',`They gave few stars, but their words or marks are happy. Ask them kindly to look again.${slip.every(r=>r.r)?' The hotel has answered all of them.':''}`]].map(([l,n,a,h,p],i)=>n?`<section class="box"><h2>${pl(n,a)}${h}</h2><p>${p}</p>${l.length?`<p class="reply" id="say${i}">${SAY[i]}</p><button type="button" class="btn" data-copy="${i}">Copy this reply</button><details><summary>Show ${pl(l.length,'review')}</summary>${list(l)}</details>`:''}</section>`:'').join('')}</div>`},
+
+more(){
+const by=s=>R.filter(r=>r.site===s).length,g=D.google;
+return toBack(' soft')+`<div class="plain"><h1 class="title">More</h1>
+<section class="acts"><form method="post" action="/check"><button>Check Google now</button></form>${D.messages?'<form method="post" action="/test"><button>Send a test message</button></form>':''}<form action="/password"><button>Change password</button></form><form method="post" action="/logout"><button>Sign out</button></form></section>
+<section><h2 style="margin-bottom:10px">Every site</h2>${[{name:'Google',rating:g.rating,max:5,count:g.count,on:true},...D.sites].map(x=>`<div class="site"><div class="row"><b>${esc(x.name)}</b><span>${x.rating?`<b>${x.rating}</b> <span class="mute">of ${x.max}</span>`:'<span class="mute">Not read</span>'}</span></div><p class="sm mute">${x.count?pl(x.count,'review')+'. ':''}${x.on?'Read every hour.':(x.read?`Read by hand on ${dm(x.read)}. `:'')+'Switched off. '+esc(x.why)+' To switch it on: '+esc(x.needs)}</p></div>`).join('')}</section>
+<section><h2>How this is counted</h2><div class="text mute">${[D.byHand?`${R.length} reviews are here: ${by('Google')} from Google, ${by('Booking.com')} from Booking.com and ${by('ixigo')} from ixigo. The first ${D.byHand} were read by hand on 1 January 2027, and their words are shortened. After that day, the system reads Google by itself and shows the guests’ own words.`:`${R.length} reviews are here, all from Google. The system started with the newest ones there and adds each new one by itself.`,'Happy means 4 or 5 stars, or 8 and more out of 10. Not happy means 1 to 3 stars. This part is always exact.','A program finds the parts of the hotel by the words that guests use. It gets about 9 of 10 right, so a review can sometimes stand in the wrong place.','When a guest left only stars, their own marks for rooms, service and location decide: 4 and 5 are happy, 1 and 2 are not.','Guests’ names are left out.',...(D.missed?[`${pl(D.missed,'newer Google review')} could not be read.`]:[])].map(x=>`<p>${x}</p>`).join('')}</div></section></div>`},
+};
+
+function place(p){
+const {g,b}=said(p,R),G=g.length,B=b.length,bad=B>0&&(side==='b'||!G);
+const top=p.ks.map(k=>[k,b.filter(r=>r.b.includes(k)).length]).sort((x,y)=>y[1]-x[1])[0][0],most={food:'the food',wait:'long waiting',breakfast:'breakfast',parking:'parking',drivers:'the drivers’ room and lost items',ambience:'the look',space:'the open space'}[top];
+const mood=!G&&!B?'Nobody has written about this yet.':!B?'Everyone who wrote about it is happy.':!G?'Nobody has praised this yet.':G>=2*B?'Most guests are happy.':G>B?'More guests are happy than not.':G===B?'As many are happy as not.':'More guests are unhappy than happy.';
+const [x,y]=p.at||[p.x||262,p.y||180],near=(v,min)=>Math.max(min,Math.min(0,v)).toFixed();
+return `<div class="photo">${p.id==='pool'?'<img src="pool.jpg" alt="The swimming pool" style="width:100%;height:100%;object-fit:cover;object-position:50% 68%">':`<img src="front.jpg" alt="" style="width:calc(890*var(--u));left:calc(${near(195-x*1.483,-500)}*var(--u));top:calc(${near(122-y*1.483,-341)}*var(--u))">`}</div>${toBack('')}
+<div class="sheet"><div><h1 class="title">${p.name}</h1><p class="mute" style="font-size:17px;margin-top:4px">${mood}${B>1&&most?` Most complaints are about ${most}.`:''}${p.id==='nh-66'&&B&&b.every(r=>/^Stars only/.test(r.t))?' The low marks came without a word about the road.':''}</p></div>
+${G+B?`<div class="share">${G?`<i style="flex:${G}"></i>`:''}${B?`<i class="b" style="flex:${B}"></i>`:''}</div>
+<div class="seg" role="group" aria-label="Choose the reviews"><button type="button" class="b" data-side="b" aria-pressed="${bad}" ${B?'':'disabled'}>${pl(B,'complaint')}</button><button type="button" data-side="g" aria-pressed="${!bad}" ${G?'':'disabled'}>${G} happy</button></div>${list(bad?b:g)}${bias()}`:''}</div>`}
+
+const empty=()=>scene('Getting ready','No review has been read yet.','',[])+`<div class="sheet">${D.problem?`<p class="note"><b>The first check, at ${clock(D.tried)}, did not work.</b> ${esc(D.problem)}</p>`:'<p>The first visit brings up to 60 of the newest Google reviews.</p>'}<form method="post" action="/check"><button class="btn">Check Google now</button></form><div class="list">${more()}</div></div>`;
+
+function draw(){
+const id=location.hash.slice(1),p=P.find(p=>p.id===id),name=Object.hasOwn(view,id)?id:'today',main=['today','places','past'].includes(name);
+if(main&&!p)last=name;
+app.innerHTML=`<div>${!R.length&&name!=='more'?empty():p?place(p):view[name]()}</div>
+<nav class="tabs" aria-label="Pages">${[['today','Today'],['places','Places'],['past','Past']].map(([k,n])=>`<a href="#${k}" ${k===(p?'places':last)?'aria-current="page"':''}>${icon(k)}${n}</a>`).join('')}</nav>`;
+}
+addEventListener('hashchange',()=>{side='b';draw();scrollTo(0,0)});
+app.addEventListener('click',e=>{
+const x=e.target.closest('[data-day],[data-month],[data-side],[data-copy]');if(!x)return;
+const {day,month,side:s,copy}=x.dataset;
+if(copy){const pick=()=>{getSelection().selectAllChildren(document.getElementById('say'+copy));x.textContent='Selected, now copy it'};try{navigator.clipboard.writeText(SAY[copy]).then(()=>{x.textContent='Copied'},pick)}catch{pick()}return}
+if(day)theDay=day;if(month)theMonth=month;if(s)side=s;
+draw();app.firstChild.style.animation='none';
+document.querySelector(day?`[data-day="${day}"]`:month?`[data-month="${month}"]`:`[data-side="${s}"]`).focus({preventScroll:true});
+});
+draw();
 }
 </script>
 </body>

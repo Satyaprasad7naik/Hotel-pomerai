@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { allowed, read } from '../src/agents/google.js';
+import google, { allowed, read, why } from '../src/agents/google.js';
 import { sort } from '../src/agents/sorter.js';
 import { update, when } from '../src/agents/updater.js';
 import message from '../src/agents/messenger.js';
@@ -92,4 +92,19 @@ test('the owner chooses a password with a link that works once', async () => {
   assert.equal(await signedIn(asks(cookie), first), true);
   assert.equal(await signedIn(asks(cookie), second), false);              // a new password signs the old phones out
   assert.deepEqual(await owner({ ...env, OWNER_PASSWORD: 'from cloudflare 1' }), { is: 'from cloudflare 1' });
+});
+
+test('a bad visit closes its browser, and 24 bad hours fit in the free 600 seconds', async t => {
+  t.mock.method(globalThis, 'fetch', async () => new Response('User-agent: *\nDisallow: /x'));
+  for (const [status, body, want] of [[422, '{"success":false,"errors":[]}', /^browser/], [408, 'no JSON', /^browser/], [429, '{}', /^limit$/], [200, '{"success":true,"result":{"stop":"human check"}}', /^human check$/]]) {
+    const closed = [];
+    const BROWSER = {
+      script: async (code, o) => { assert(o.timeout / 1000 * 24 <= 600 * 0.8); return new Response(body, { status, headers: { 'cf-browser-session-id': 's1' } }); },
+      closeSession: async id => { closed.push(id); },
+    };
+    await assert.rejects(google({ BROWSER }, 676), e => want.test(e.message));
+    assert.deepEqual(closed, ['s1']);
+  }
+  assert.match(why(Error('limit')), /5:30 AM\.$/);
+  assert.match(why(Error('human check')), /The next try is within the hour\.$/);
 });

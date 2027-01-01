@@ -23,7 +23,7 @@ You need this repository and a free Cloudflare account.
 
 1. In Cloudflare, open **Workers & Pages**, press **Create application**, then **GitHub**. Let Cloudflare see this repository, `Hotel-pomerai`, and pick it. Type `hotel-pumerai-reviews` as the project name, keep everything else as it is, and press **Save and Deploy**.
 2. Open the new worker, then **Settings**, **Variables and Secrets**, **Add**. Choose type **Secret**, name `OWNER_PASSWORD`, and type a password of 12 or more letters and numbers. Press **Deploy**.
-3. Open the link that ends in `workers.dev`, sign in, and press **Check Google now** at the bottom. The first visit brings in up to 60 of the newest reviews, and then the page shows the time of this check.
+3. Open the link that ends in `workers.dev`, sign in, and open **More** and press **Check Google now**. The first visit brings in up to 60 of the newest reviews, and then the page shows the time of this check.
 4. Give the owner the link and the password, in two separate messages.
 
 ### The icon on the owner's phone
@@ -32,7 +32,7 @@ Open the link in Chrome on the phone and sign in once. Tap the three dots, then 
 
 ### The password
 
-The owner changes it with **Change password** at the bottom of the dashboard. That signs every other phone out. Only a slow fingerprint of the password is saved in Cloudflare's storage, never the password.
+The owner changes it with **Change password** under **More**. That signs every other phone out. Only a slow fingerprint of the password is saved in Cloudflare's storage, never the password.
 
 - **Forgotten:** set `OWNER_PASSWORD` as in step 2. It always wins over the password chosen on the page, so remove it later if the page should decide again.
 - **Setup link:** instead of step 2, whoever runs the Cloudflare account can save an entry named `setup` in the worker's storage: `{"is": "<SHA-256 of a long random code>", "until": <time in milliseconds>}`. The address `https://<the link>/#setup=<the code>` then lets the owner choose the first password. It works once, only before that time, and only while no password is set. The code stands after the `#`, so it is never sent in an address or written to a log.
@@ -48,7 +48,7 @@ When Cloudflare is connected to this repository as in step 1, every change saved
 | Email, only if you switch it on | ₹0 for up to 100 emails a day | Resend's documentation, read 1 January 2027 |
 | WhatsApp, only if you switch it on | about ₹0.115 a message, so 60 messages are about ₹7 | chatmaxima.com, read 1 January 2027 |
 
-The free plan gives 10 browser minutes a day. A visit took about 5 seconds on 1 January 2027, so 24 visits need about 2 minutes. If the system ever needs more, Cloudflare's paid plan is $5 a month, about ₹470.
+The free plan gives 10 browser minutes a day. A visit took about 5 seconds on 1 January 2027, so 24 visits need about 2 minutes. A visit that does not work is stopped after 20 seconds, so even a day of bad visits stays inside. If the system ever needs more, Cloudflare's paid plan is $5 a month, about ₹470.
 
 ## Sites that are switched off
 
@@ -70,7 +70,7 @@ Google's official connection for hotel owners is the safest way for the long ter
 1. Make a free account at Resend with the Gmail address that should get the emails. Without a website address of your own, Resend sends only to that address.
 2. In Resend, open **API Keys**, press **Create API Key**, choose **Sending access**, and copy the key.
 3. In Cloudflare, add two secrets next to `OWNER_PASSWORD`: `EMAIL_KEY` with that key, and `EMAIL_TO` with the same Gmail address. Press **Deploy**.
-4. Open the dashboard and press **Send a test message** at the bottom. Look in Spam too.
+4. Open the dashboard and under **More** press **Send a test message**. Look in Spam too.
 
 An email comes only after an hour that brought new reviews.
 
