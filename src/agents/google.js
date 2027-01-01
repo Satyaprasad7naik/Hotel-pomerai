@@ -24,7 +24,7 @@ export function allowed(robots, path) {
 export const script = (known, page = PAGE) => `async ({ page }) => {
   page.setDefaultTimeout(8000);
   await page.goto(${JSON.stringify(page)}, { waitUntil: 'domcontentloaded', timeout: 20000 });
-  const total = page.locator('[aria-label*="out of 5 stars from"]').first();
+  const total = page.locator('[aria-label*="out of 5 stars from"]').filter({ visible: true }).first();   // hidden ones belong to other hotels
   const refuse = page.getByRole('button', { name: 'Reject all' }).first();   // the cookie question in some countries
   await total.or(refuse).first().waitFor({ timeout: 12000 }).catch(() => {});
   if (/\\/sorry\\//.test(page.url())) return { stop: 'human check' };
@@ -35,13 +35,17 @@ export const script = (known, page = PAGE) => `async ({ page }) => {
 
   const guests = page.locator('a[href*="/maps/contrib/"]');
   const ids = () => guests.evaluateAll(x => [...new Set(x.map(a => a.href.match(/contrib\\/(\\d+)/)?.[1]))]);
+  const recent = page.getByRole('option', { name: 'Most recent' });
+  for (let i = 0; i < 8 && !await recent.isVisible(); i++) {   // the page needs a moment before its menu opens
+    await page.getByRole('listbox', { name: 'Review Sort Options' }).click();
+    await recent.waitFor({ timeout: 1000 }).catch(() => {});
+  }
+  await page.waitForTimeout(300);
   const before = (await ids()).join();
-  await page.getByRole('listbox', { name: 'Review Sort Options' }).click();
-  await page.keyboard.press('ArrowDown');
-  await page.keyboard.press('Enter');
-  for (let i = 0; i < 12 && ['', before].includes((await ids()).join()); i++) await page.waitForTimeout(250);
-  const newest = await page.getByRole('option', { name: 'Most recent', selected: true }).count();
-  if (!newest) return { stop: 'not sorted' };
+  await recent.click();
+  const sorted = await page.getByRole('option', { name: 'Most recent', selected: true }).waitFor({ timeout: 4000 }).then(() => true, () => false);
+  if (!sorted) return { stop: 'not sorted' };
+  for (let i = 0; i < 20 && ['', before].includes((await ids()).join()); i++) await page.waitForTimeout(250);
 
   const count = Number((label.match(/from ([\\d,]+)/)?.[1] || '0').replace(/,/g, ''));
   const need = Math.min(60, Math.max(1, count - ${Number(known) || 0} + 3));

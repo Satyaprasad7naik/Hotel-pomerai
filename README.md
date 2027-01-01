@@ -43,7 +43,7 @@ Every change saved in this repository goes live by itself.
 | Email, only if you switch it on | ₹0 for up to 100 emails a day | Resend's documentation, read 1 January 2027 |
 | WhatsApp, only if you switch it on | about ₹0.115 a message, so 60 messages are about ₹7 | chatmaxima.com, read 1 January 2027 |
 
-The free plan gives 10 browser minutes a day. Normal visits took about 1 second in the test, and the slowest took 12. If the system ever needs more, Cloudflare's paid plan is $5 a month, about ₹470.
+The free plan gives 10 browser minutes a day. A visit took about 5 seconds on 1 January 2027, so 24 visits need about 2 minutes. If the system ever needs more, Cloudflare's paid plan is $5 a month, about ₹470.
 
 ## Sites that are switched off
 
@@ -89,7 +89,7 @@ Only `src/page.html` draws the page. The system puts its data where that file sa
 
 - On real data: the 20 newest Google reviews, read on 1 January 2027, went through the whole system on a copy of Google's page layout. A second round added nothing twice. An empty system filled itself with 60 reviews and then sent one email text for 2 new ones, to a stand-in mail service.
 - Sorting: checked against 87 reviews that Claude had sorted by reading them. Of the topics it gave, 95% were right, and it found 92% of all topics. Three came out as good where they should be bad, or the other way round.
-- Not tested yet: Cloudflare's browser on the live Google page. Google may show it a human check. Then the page says so, and the reading has to move to another place or to Google's official connection.
+- On the live Google page, from Cloudflare, on 1 January 2027: it opened with no human check, put the newest first and read 30 reviews in about 5 seconds. If Google ever shows a human check, the page says so, and the reading has to move to another place or to Google's official connection.
 - Not tested yet: a real email or WhatsApp message.
 
 Run the checks with `npm install` and `npm test`.
