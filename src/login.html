@@ -38,6 +38,7 @@ a{color:#7FC4EE;min-height:44px;display:grid;place-items:center}
 FORM
 </main>
 <script nonce="NONCE">
+addEventListener('hashchange', () => location.reload());   // the setup link opened in a tab that already shows this page
 const setup = document.getElementById('setup'), show = document.getElementById('show');
 if (setup && location.hash.startsWith('#setup=')) {
   setup.elements.code.value = location.hash.slice(7);
