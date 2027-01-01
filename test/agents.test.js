@@ -6,6 +6,7 @@ import { allowed, read } from '../src/agents/google.js';
 import { sort } from '../src/agents/sorter.js';
 import { update, when } from '../src/agents/updater.js';
 import message from '../src/agents/messenger.js';
+import { choose, enter, invited, long, owner, same, signedIn } from '../src/owner.js';
 
 const sample = JSON.parse(readFileSync(new URL('./sample.json', import.meta.url)));
 const now = Date.parse('2027-02-01T10:00:00+05:30');
@@ -67,4 +68,28 @@ test('the message agent sends only what is switched on, and one failure does not
   assert.equal(sent[0][1].subject, 'Hotel Pumerai: 2 new reviews, 1 good and 1 bad');
   assert(sent[0][1].text.startsWith('BAD\n\n1 star: Cold food') && sent[0][1].text.endsWith('https://example.com'));
   assert.equal(sent[1][1].to, '910000000000');
+});
+
+test('the owner chooses a password with a link that works once', async () => {
+  const kept = {}, env = { STORE: { get: async k => kept[k] ? JSON.parse(kept[k]) : null, put: async (k, v) => { kept[k] = v; }, delete: async k => { delete kept[k]; } } };
+  const code = 'a'.repeat(64), is = Buffer.from(await crypto.subtle.digest('SHA-256', Buffer.from(code))).toString('hex');
+  const asks = cookie => new Request('https://x.test/', { headers: { cookie: cookie['set-cookie'].split(';')[0] } });
+  assert.equal(await owner(env), null);
+  assert.equal(await invited(code, env), false);                          // no link was made yet
+  kept.setup = JSON.stringify({ is, until: Date.now() - 1 });
+  assert.equal(await invited(code, env), false);                          // too old
+  kept.setup = JSON.stringify({ is, until: Date.now() + 6e4 });
+  assert.equal(await invited('b'.repeat(64), env), false);
+  assert.equal(await invited(undefined, env), false);
+  assert.equal(await invited(code, env), true);
+  assert.deepEqual([long('short'), long('           a'), long('invented word 77')], [false, false, true]);
+
+  const first = await choose(' invented word 77 ', env);
+  assert.equal(await invited(code, env), false);                          // used up
+  assert(!JSON.stringify(kept).includes('invented'));
+  assert.deepEqual([await same('invented word 77', first), await same('invented word 78', first), await same(undefined, first)], [true, false, false]);
+  const cookie = await enter(first), second = await choose('another word 88', env);
+  assert.equal(await signedIn(asks(cookie), first), true);
+  assert.equal(await signedIn(asks(cookie), second), false);              // a new password signs the old phones out
+  assert.deepEqual(await owner({ ...env, OWNER_PASSWORD: 'from cloudflare 1' }), { is: 'from cloudflare 1' });
 });

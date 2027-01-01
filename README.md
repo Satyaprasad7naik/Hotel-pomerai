@@ -30,9 +30,14 @@ You need this repository and a free Cloudflare account.
 
 Open the link in Chrome on the phone and sign in once. Tap the three dots, then **Add to Home screen**. An icon with the hotel's lotus appears, and one tap opens the dashboard. The phone stays signed in for 90 days. On an iPhone, use Safari, the Share button and **Add to Home Screen**.
 
-To sign everybody out, change `OWNER_PASSWORD`.
+### The password
 
-Every change saved in this repository goes live by itself.
+The owner changes it with **Change password** at the bottom of the dashboard. That signs every other phone out. Only a slow fingerprint of the password is saved in Cloudflare's storage, never the password.
+
+- **Forgotten:** set `OWNER_PASSWORD` as in step 2. It always wins over the password chosen on the page, so remove it later if the page should decide again.
+- **Setup link:** instead of step 2, whoever runs the Cloudflare account can save an entry named `setup` in the worker's storage: `{"is": "<SHA-256 of a long random code>", "until": <time in milliseconds>}`. The address `https://<the link>/#setup=<the code>` then lets the owner choose the first password. It works once, only before that time, and only while no password is set. The code stands after the `#`, so it is never sent in an address or written to a log.
+
+When Cloudflare is connected to this repository as in step 1, every change saved here goes live by itself.
 
 ## What it costs
 

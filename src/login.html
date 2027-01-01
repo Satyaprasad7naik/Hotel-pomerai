@@ -22,7 +22,12 @@ input,button{min-height:50px;border-radius:12px;font:inherit;width:100%}
 input{border:1px solid #5B7C8C;background:#0F2D3C;color:inherit;padding:0 14px}
 button{border:0;background:#F2C55C;color:#081F2B;font-weight:700;cursor:pointer}
 :focus-visible{outline:3px solid #7FC4EE;outline-offset:2px}
-.say{color:#FF9DBA}
+.say{color:#F2C55C}
+.say:empty,[hidden]{display:none!important}
+.show{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400}
+.show input{width:22px;min-height:22px;accent-color:#F2C55C}
+a{color:#7FC4EE;min-height:44px;display:grid;place-items:center}
+.go{min-height:50px;border-radius:12px;background:#F2C55C;color:#081F2B;font-weight:700;text-decoration:none}
 </style>
 </head>
 <body>
@@ -30,11 +35,19 @@ button{border:0;background:#F2C55C;color:#081F2B;font-weight:700;cursor:pointer}
 <img src="lotus.png" alt="" width="342" height="310">
 <h1>Hotel Pumerai<br>guest reviews</h1>
 <p class="say" role="alert">MESSAGE</p>
-<form method="post" action="/login">
-<label>Password<input type="password" name="password" autocomplete="current-password" required></label>
-<button>Open the dashboard</button>
-</form>
-<p>This phone stays signed in for 90 days.</p>
+FORM
 </main>
+<script nonce="NONCE">
+const setup = document.getElementById('setup'), show = document.getElementById('show');
+if (setup && location.hash.startsWith('#setup=')) {
+  setup.elements.code.value = location.hash.slice(7);
+  setup.hidden = false;
+  document.querySelector('.say').textContent = '';
+}
+if (show) {
+  show.parentElement.hidden = false;
+  show.onchange = () => document.querySelectorAll('[autocomplete]').forEach(i => i.type = show.checked ? 'text' : 'password');
+}
+</script>
 </body>
 </html>

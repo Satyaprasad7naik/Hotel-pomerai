@@ -3,6 +3,7 @@ import google, { why } from './agents/google.js';
 import sites from './agents/sites.js';
 import { update, pageData } from './agents/updater.js';
 import message, { ready } from './agents/messenger.js';
+import { owner, same, choose, invited, enter, leave, signedIn, long } from './owner.js';
 import start from './start.json';
 import page from './page.html';
 import login from './login.html';
@@ -25,48 +26,61 @@ export async function round(env, now = Date.now()) {
   return fresh.length;
 }
 
-// ---- the owner's login ----
-const DAYS = 90, COOKIE = '__Host-pumerai', bytes = s => new TextEncoder().encode(s);
-const password = env => (env.OWNER_PASSWORD || '').trim(), strong = env => password(env).length >= 12;
-const key = env => crypto.subtle.importKey('raw', bytes('login:' + password(env)), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
-const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
-const unhex = s => new Uint8Array((s.match(/../g) || []).map(x => parseInt(x, 16)));
-
-async function signedIn(req, env) {
-  const [, until, sig] = (req.headers.get('cookie') || '').match(new RegExp(`(?:^|; )${COOKIE}=(\\d+)\\.([0-9a-f]{64})(?:;|$)`)) || [];
-  return !!until && Number(until) > Date.now() && crypto.subtle.verify('HMAC', await key(env), unhex(sig), bytes(until));
-}
-async function samePassword(given, env) {
-  const k = await key(env), sign = s => crypto.subtle.sign('HMAC', k, bytes(s));
-  return crypto.subtle.verify('HMAC', k, await sign(given.trim()), bytes(password(env)));   // takes the same time for every guess
-}
-
+// ---- the website ----
 const headers = nonce => ({
   'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow',
   'referrer-policy': 'no-referrer', 'x-content-type-options': 'nosniff', 'strict-transport-security': 'max-age=31536000',
   'content-security-policy': `default-src 'none'; img-src 'self'; manifest-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'nonce-${nonce}'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`,
 });
-const ask = (text = '', status = 401) => new Response(login.replace('MESSAGE', text), { status, headers: headers('none') });
+const field = (label, name, fresh) => `<label>${label}<input type="password" name="${name}" autocomplete="${fresh ? 'new' : 'current'}-password" ${fresh ? 'minlength="12" ' : ''}maxlength="200" required></label>`;
+const show = '<label class="show" hidden><input type="checkbox" id="show">Show what I type</label>';
+const LOGIN = `<form method="post" action="/login">${field('Password', 'password')}${show}<button>Open the dashboard</button></form><p>This phone stays signed in for 90 days.</p>`;
+const SETUP = `<form method="post" action="/setup" id="setup" hidden><input type="hidden" name="code">${field('Choose a password', 'password', true)}${show}<button>Save the password</button><p>Use 12 or more letters and numbers.</p></form>`;
+const CHANGE = `<form method="post" action="/password">${field('Password now', 'now')}${field('New password', 'password', true)}${show}<button>Save the new password</button><p>Use 12 or more letters and numbers. Every other phone is signed out.</p></form><a href="/">Back to the dashboard</a>`;
+const OPEN = '<a class="go" href="/">Open the dashboard</a>';
+const TOO_SHORT = 'Please go back and type 12 or more letters and numbers.', TOO_MANY = 'Too many tries. Please wait one minute.';
+
+function ask(text = '', status = 401, form = LOGIN, extra = {}) {
+  const nonce = crypto.randomUUID();
+  return new Response(login.replace('MESSAGE', text).replace('FORM', form).replace('NONCE', nonce), { status, headers: { ...headers(nonce), ...extra } });
+}
 const home = (extra = {}) => new Response(null, { status: 303, headers: { location: '/', 'cache-control': 'no-store', ...extra } });
-const cookie = (value, age) => ({ 'set-cookie': `${COOKIE}=${value}; Path=/; Max-Age=${age}; Secure; HttpOnly; SameSite=Lax` });
 
 export default {
   scheduled: (_, env) => round(env),
 
   async fetch(req, env) {
-    const { pathname, origin } = new URL(req.url), route = `${req.method} ${pathname}`;
-    if (!strong(env)) return ask('Setup is not finished. Add OWNER_PASSWORD in Cloudflare, with 12 or more letters and numbers.', 503);
+    const { pathname, origin } = new URL(req.url), route = `${req.method} ${pathname}`, own = await owner(env);
+    const tooMany = async () => !(await env.TRIES.limit({ key: req.headers.get('cf-connecting-ip') || 'unknown' })).success;
+    const form = async () => Object.fromEntries(await req.formData().catch(() => []));
+
+    if (!own) {   // the code of the setup link stands after a #, so it never reaches a log; only the page itself sends it
+      if (route !== 'POST /setup') return ask('The owner’s password is not set yet. If you have just set it, please wait one minute and open this page again.', 503, SETUP);
+      if (await tooMany()) return ask(TOO_MANY, 429, '');
+      const { code, password } = await form();
+      if (!await invited(code, env)) return ask('This link was already used or is too old. Please ask for a new one.', 403, '');
+      if (!long(password)) return ask(TOO_SHORT, 400, '');
+      const chosen = await choose(password, env);
+      await env.STORE.put('link', origin);   // for the messages
+      return ask('Your password is saved.', 200, OPEN, await enter(chosen));
+    }
 
     if (route === 'POST /login') {
-      if (!(await env.TRIES.limit({ key: req.headers.get('cf-connecting-ip') || 'unknown' })).success) return ask('Too many tries. Please wait one minute.', 429);
-      const given = (await req.formData().catch(() => null))?.get('password');
-      if (typeof given !== 'string' || !await samePassword(given, env)) return ask('That password is not right. Please try again.');
-      await env.STORE.put('link', origin);   // for the messages
-      const until = String(Date.now() + DAYS * 864e5);
-      return home(cookie(`${until}.${hex(await crypto.subtle.sign('HMAC', await key(env), bytes(until)))}`, DAYS * 86400));
+      if (await tooMany()) return ask(TOO_MANY, 429);
+      if (!await same((await form()).password, own)) return ask('That password is not right. Please try again.');
+      await env.STORE.put('link', origin);
+      return home(await enter(own));
     }
-    if (!await signedIn(req, env)) return route === 'GET /' ? ask() : new Response('Not found', { status: 404 });
-    if (route === 'POST /logout') return home(cookie('', 0));
+    if (!await signedIn(req, own)) return route === 'GET /' ? ask() : new Response('Not found', { status: 404 });
+    if (route === 'POST /logout') return home(leave());
+    if (route === 'GET /password') return own.salt ? ask('', 200, CHANGE) : ask('This password is kept in Cloudflare, as OWNER_PASSWORD. Please change it there.', 200, OPEN);
+    if (route === 'POST /password' && own.salt) {
+      if (await tooMany()) return ask(TOO_MANY, 429, CHANGE);
+      const { now, password } = await form();
+      if (!long(password)) return ask(TOO_SHORT, 400, CHANGE);
+      if (!await same(now, own)) return ask('The password you use now is not right. Please try again.', 401, CHANGE);
+      return ask('Your new password is saved.', 200, OPEN, await enter(await choose(password, env)));
+    }
     if (route === 'POST /check') {   // at most once in 10 minutes, because the free browser time is limited
       if (Date.now() - (await load(env)).tried > 6e5) await round(env);
       return home();
