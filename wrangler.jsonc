@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "hotel-pumerai-reviews",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-17",
+  // the clock: 7 minutes past every hour, day and night
+  "triggers": { "crons": ["7 * * * *"] },
+  // the browser that the Google agent uses
+  "browser": { "binding": "BROWSER" },
+  // where the reviews are saved; Cloudflare makes it by itself on the first deploy
+  "kv_namespaces": [{ "binding": "STORE" }],
+  // 5 password tries a minute
+  "ratelimits": [{ "name": "TRIES", "namespace_id": "7301", "simple": { "limit": 5, "period": 60 } }],
+  "assets": { "directory": "./public" },
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true }
+}
