@@ -69,8 +69,9 @@ Google's official connection for hotel owners is the safest way for the long ter
 
 1. Make a free account at Resend with the Gmail address that should get the emails. Without a website address of your own, Resend sends only to that address.
 2. In Resend, open **API Keys**, press **Create API Key**, choose **Sending access**, and copy the key.
-3. In Cloudflare, add two secrets next to `OWNER_PASSWORD`: `EMAIL_KEY` with that key, and `EMAIL_TO` with the same Gmail address. Press **Deploy**.
-4. Open the dashboard and under **More** press **Send a test message**. Look in Spam too.
+3. Open the dashboard, then **More**, **Emails about new reviews**. Type the Gmail address, paste the key and press **Save and send a test email**. Look in Spam too.
+
+The key is kept in the worker's private storage and is never shown again. Instead of step 3, you can add two secrets in Cloudflare next to `OWNER_PASSWORD`: `EMAIL_KEY` and `EMAIL_TO`. They win over what was typed on the page.
 
 An email comes only after an hour that brought new reviews.
 

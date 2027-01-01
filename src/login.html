@@ -28,6 +28,7 @@ button{border:0;background:#F2A91E;color:#0F2338;font-weight:700;cursor:pointer}
 .show{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400}
 .show input{width:22px;min-height:22px;accent-color:#F2A91E}
 a{color:#fff;min-height:44px;display:grid;place-items:center}
+.in{display:inline;font-weight:600}
 .go{min-height:50px;border-radius:12px;background:#F2A91E;color:#0F2338;font-weight:700;text-decoration:none}
 </style>
 </head>
@@ -48,7 +49,8 @@ if (setup && location.hash.startsWith('#setup=')) {
 }
 if (show) {
   show.parentElement.hidden = false;
-  show.onchange = () => document.querySelectorAll('[autocomplete]').forEach(i => i.type = show.checked ? 'text' : 'password');
+  const hidden = document.querySelectorAll('[type=password]');
+  show.onchange = () => hidden.forEach(i => i.type = show.checked ? 'text' : 'password');
 }
 </script>
 </body>

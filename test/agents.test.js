@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import google, { allowed, read, why } from '../src/agents/google.js';
 import { sort } from '../src/agents/sorter.js';
 import { update, when } from '../src/agents/updater.js';
-import message from '../src/agents/messenger.js';
+import message, { tryEmail } from '../src/agents/messenger.js';
 import { choose, enter, invited, long, owner, same, signedIn } from '../src/owner.js';
 
 const sample = JSON.parse(readFileSync(new URL('./sample.json', import.meta.url)));
@@ -107,4 +107,17 @@ test('a bad visit closes its browser, and 24 bad hours fit in the free 600 secon
   }
   assert.match(why(Error('limit')), /5:30 AM\.$/);
   assert.match(why(Error('human check')), /The next try is within the hour\.$/);
+});
+
+test('email settings are tried before they are saved', async t => {
+  let status = 200; const sent = [];
+  t.mock.method(globalThis, 'fetch', async (url, o) => { sent.push([url, JSON.parse(o.body).to, o.headers.authorization]); return new Response('{}', { status }); });
+  const mail = { EMAIL_TO: 'a@example.com', EMAIL_KEY: 're_invented_12345' }, newest = { s: 5, t: 'A test' };
+  assert.match(await tryEmail({ ...mail, EMAIL_TO: 'a@example' }, newest), /email address/);
+  assert.match(await tryEmail({ ...mail, EMAIL_KEY: 'hello' }, newest), /Resend key/);
+  assert.equal(sent.length, 0);
+  assert.equal(await tryEmail(mail, newest), undefined);
+  assert.deepEqual(sent, [['https://api.resend.com/emails', 'a@example.com', 'Bearer re_invented_12345']]);
+  status = 403; assert.match(await tryEmail(mail, newest), /own Resend account/);
+  status = 401; assert.match(await tryEmail(mail, newest), /copy it again/);
 });
